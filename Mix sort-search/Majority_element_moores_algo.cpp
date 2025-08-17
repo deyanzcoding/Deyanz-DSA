@@ -1,0 +1,30 @@
+// program to find majority element using moore's voting algorithm. 
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+
+int majorityEl(vector<int> &nums) {
+    int freq = 0, ans = 0;
+
+    for(int i=0; i<nums.size(); i++) {
+        if(freq == 0) {
+            ans = nums[i];
+        }
+        if(ans == nums[i]) {
+            freq++;
+        } else {
+            freq--;
+        }
+    }
+    return ans;
+}
+
+int main() {
+
+  vector<int> nums = {1, 2, 2,  1, 1};
+    cout << "Majority element in an vector is : " << majorityEl(nums);
+
+return 0;
+}

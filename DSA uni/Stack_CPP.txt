@@ -1,0 +1,74 @@
+#include <iostream>
+using namespace std;
+int stack[5];
+int top = -1;
+
+void push(int x) {
+    if (top == 4) {
+        cout << "Stack is full" << endl;
+    } else {
+        top++;
+        stack[top] = x;
+        //stack[++top] = x;
+        cout << x << " pushed into stack" << endl;
+    }
+}
+
+void pop() {
+    if (top == -1) {
+        cout << "Stack is empty" << endl;
+    } else {
+        cout << stack[top--] << " popped from stack" << endl;
+    }
+}
+void display() {
+    if (top >= 0) {
+        cout << "Stack elements are:" << endl;
+        for (int i = top; i >= 0; i--) {
+            cout << stack[i] << endl;
+        }
+    } else {
+        cout << "Stack is empty" << endl;
+    }
+}
+
+bool isEmpty() {
+    return top == -1;
+}
+
+bool isFull() {
+    return top == 4;
+}
+
+int peek() {
+    if (isEmpty()) {
+        cout << "Stack is empty" << endl;
+        return -1;
+    }
+    return stack[top];
+}
+
+int size() {
+    return top + 1;
+}
+int main() {
+    push(1);
+    push(2);
+    push(3);
+    push(4);
+    push(5);
+    cout << "Stack size: " << size() << endl;
+    if (isFull()) {
+        cout << "Stack is full" << endl;
+    }
+    cout << "Top element is: " << peek() << endl;
+    pop();
+    pop();
+    cout << "Stack size after popping: " << size() << endl;
+    if (isEmpty()) {
+        cout << "Stack is empty" << endl;
+    } else {
+        display();
+    }
+    return 0;
+}

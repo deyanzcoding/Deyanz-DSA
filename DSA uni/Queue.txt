@@ -1,0 +1,80 @@
+#include <iostream>
+using namespace std;
+
+int Queue[5], n = 5;
+int front = -1;
+int rear = -1;
+
+void insert() {
+    if (rear == n - 1) {
+        cout << "Queue is full" << endl;
+    } else {
+        if (front == -1) {
+            front = 0;
+        }
+        int y;
+        cout << "Insert element in Queue: ";
+        cin >> y;
+        rear++;
+        Queue[rear] = y;
+        cout << Queue[rear] << " added into Queue" << endl;
+    }
+}
+
+void Delete() {
+    if (front == -1) {
+        cout << "Queue is empty" << endl;
+    } else {
+        cout << "Element deleted from the Queue is: " << Queue[front] << endl;
+        if (front == rear) {  // Reset queue if last element is deleted
+            front = -1;
+            rear = -1;
+        } else {
+            front++;
+        }
+    }
+} 
+
+
+int Peek(){
+    if (front ==-1){
+        return 0;   //empty condition
+    }
+    else{
+        return Queue [front];
+    }
+}
+
+void Display(){
+    if (front==-1){
+        cout<<"Queue is Empty"<<endl;
+    }
+    else{
+        cout<<"Queue element are"<<endl;
+        for(int i=front;i<=rear;i++){
+            cout<<Queue[i]<<endl;
+        }
+    }
+}
+
+int main() {
+    int y;
+    insert();
+    insert();
+    insert();
+    insert();
+    insert();
+    insert();
+    Delete();
+    Delete();
+    Delete();
+    y=Peek();
+    if(y==0){
+        cout<<"Queue is empty"<<endl;
+    }
+    else{
+        cout<<"Front Element of the Queue is :"<<y<<endl;
+    }
+    Display();
+    return 0;
+}

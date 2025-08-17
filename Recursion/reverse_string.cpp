@@ -1,0 +1,22 @@
+// reversing string like : apple ==> elppa
+
+#include <iostream>
+using namespace std;
+
+void reverse(string s) {
+    //base-case
+    if(s.length() == 0) {
+        return;
+    }
+
+    string ros = s.substr(1);
+    reverse(ros);
+    cout << s[0];
+}
+
+int main() {
+    string str = "Hello";
+
+    reverse(str);
+  return 0;
+}

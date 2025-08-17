@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+strct Node{
+    int data;
+    Node* next;     //point to next node.
+}
+
+class circularLinkedList {
+    private:
+        Node* head;
+
+    public:
+    circularLinkedList() {
+        head = nullptr
+    }
+
+    //inserting element from beginning
+    void insertAtBeginning(int data) {
+        Node* newNode = new Node();
+        newNode->data = data;
+
+        if(head == nullptr) {
+            head = newNode;
+            newNode->next = head;
+        } else {
+            Node* temp = head;
+            while(temp->next != head) {
+                temp = temp->next;
+            }
+
+            temp->next = newNode;
+            newNode->next = head;
+            head = newNode;
+        }
+    }
+
+    //inserting element from ending
+    void insertAtEnd(int data) {
+        Node* newNode = new Node();
+        newNode->data = data;
+
+        if(head == nullptr) {
+            head = newNode;
+            newNode->next = head;
+        } else {
+            Node* temp = head;
+            while(temp->next == head) {
+                temp = temp->next;
+            }
+
+            temp->next = newNode;
+            newNode->next = head;
+        }
+    }
+}
+
+
+int main() {
+
+
+    return 0;
+}

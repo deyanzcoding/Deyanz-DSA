@@ -1,0 +1,1 @@
+// permutation(different arrangement) of given string.

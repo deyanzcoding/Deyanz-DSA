@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Counter</title>
+  <style>
+    /* Center the counter vertically and horizontally */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #e5e7eb;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Container for counter and buttons */
+    .counter-container {
+      text-align: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Counter display styling */
+    .counter-display {
+      font-size: 48px;
+      font-weight: bold;
+      color: #1f2937;
+      margin-bottom: 20px;
+    }
+
+    /* Button styling */
+    .button {
+      padding: 10px 20px;
+      font-size: 24px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    /* Up button (blue) */
+    .up-button {
+      background-color: #01f673;
+      color: #ffffff;
+    }
+
+    .up-button:hover {
+      background-color: #2563eb;
+    }
+``  
+    /* Down button (red) */
+    .down-button {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .down-button:hover {
+      background-color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="counter-container">
+    <!-- Counter display -->
+    <div id="counter" class="counter-display">0</div>
+    <!-- Buttons -->
+    <button id="upButton" class="button up-button">↑ Up</button>
+    <button id="downButton" class="button down-button">↓ Down</button>
+  </div>
+
+  <script>
+    // Initialize counter variable
+    let count = 0;
+
+    // Get DOM elements
+    const counterDisplay = document.getElementById('counter');
+    const upButton = document.getElementById('upButton');
+    const downButton = document.getElementById('downButton');
+
+    // Function to update counter display
+    function updateDisplay() {
+      counterDisplay.textContent = count;
+    }
+
+    // Event listener for Up button
+    upButton.addEventListener('click', () => {
+      count++; // Increment counter
+      updateDisplay(); // Update display
+    });
+
+    // Event listener for Down button
+    downButton.addEventListener('click', () => {
+      if (count > 0) { // Prevent negative values
+        count--; // Decrement counter
+        updateDisplay(); // Update display
+      }
+    });
+
+    // Initialize display
+    updateDisplay();
+  </script>
+</body>
+</html>

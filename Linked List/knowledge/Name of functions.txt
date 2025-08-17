@@ -1,0 +1,30 @@
+Functions for manipulating a singly linked list vary based on the operations needed. Some commonly implemented ones are:
+
+1.   Insertion  :
+   -  insertAtBeginning(Node head, int value) 
+   -  insertAtEnd(Node head, int value) 
+   -  insertAtPosition(Node head, int position, int value) 
+
+2.   Deletion  :
+   -  deleteAtBeginning(Node head) 
+   -  deleteAtEnd(Node head) 
+   -  deleteAtPosition(Node head, int position) 
+
+3.   Traversal  :
+   -  traverseList(Node head) 
+   -  printList(Node head) 
+
+4.   Search  :
+   -  searchValue(Node head, int value) 
+
+5.   Reversal  :
+   -  reverseList(Node head) 
+
+6.   Length Calculation  :
+   -  getListLength(Node head) 
+
+7.   Utility Functions  :
+   -  isEmpty(Node head)  — Checks if the list is empty.
+   -  mergeLists(Node head1, Node head2)  — Combines two lists.
+
+These are just examples; the function names and logic can be tailored based on the specific requirements of your program. Would you like help implementing any of these functions?

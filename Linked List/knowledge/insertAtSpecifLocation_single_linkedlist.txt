@@ -1,0 +1,31 @@
+void insertAtPosition(int data, int position) {
+    Node* newNode = new Node();
+    newNode->data = data;
+
+    // If inserting at the beginning
+    if (position == 1) {
+        newNode->next = head;
+        head = newNode;
+        return;
+    }
+
+    Node* temp = head;
+    int count = 1;
+
+    // Traverse to the node before the desired position
+    while (temp != nullptr && count < position - 1) {
+        temp = temp->next;
+        count++;
+    }
+
+    // If position is out of range
+    if (temp == nullptr) {
+        cout << "Position out of range!" << endl;
+        delete newNode;
+        return;
+    }
+
+    // Insert the new node
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
